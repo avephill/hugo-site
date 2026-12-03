@@ -1,7 +1,37 @@
 {{ $scr := .Scratch }}
 <head>
   <!-- For umami analytics -->
-  <script defer src="https://analytics.kasil.club/script.js" data-website-id="de2d3059-137c-473b-9968-28efcd3011c7"></script>
+  <!-- data-domains: only record visits on the real site (not localhost previews) -->
+  <script defer src="https://analytics.kasil.club/script.js" data-website-id="de2d3059-137c-473b-9968-28efcd3011c7" data-domains="avephill.info"></script>
+  <!-- Record clicks as Umami events: CV, other files, email, outbound links, and Cite buttons -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('a[href]').forEach(function (a) {
+        if (a.hasAttribute('data-umami-event') || a.classList.contains('js-cite-modal')) return;
+        var name, key, value;
+        if (a.protocol === 'mailto:') {
+          name = 'email-click';
+        } else if (a.protocol !== 'http:' && a.protocol !== 'https:') {
+          return;
+        } else if (/\.(pdf|zip|csv|docx?|xlsx?|pptx?|bib)$/i.test(a.pathname)) {
+          name = /\/cv\.pdf$/i.test(a.pathname) ? 'cv-download' : 'file-download';
+          key = 'file'; value = a.pathname;
+        } else if (a.host !== window.location.host) {
+          name = 'outbound-link-click';
+          key = 'url'; value = a.href;
+        } else {
+          return;
+        }
+        a.setAttribute('data-umami-event', name);
+        if (key) a.setAttribute('data-umami-event-' + key, value);
+      });
+      // Cite buttons open a pop-up via the theme's own script, so record them without touching the link.
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a.js-cite-modal');
+        if (a && window.umami) window.umami.track('cite-click', { paper: a.getAttribute('data-filename') || a.getAttribute('href') });
+      });
+    });
+  </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -198,6 +228,11 @@
 
   {{/* Load SEO module */}}
   {{ partial "blox_seo" . }}
+
+  {{/* Keep thin tag/category/publication-type listing pages out of search results (links on them are still followed). */}}
+  {{ if and (in (slice "taxonomy" "term") .Kind) (not .Params.private) }}
+  <meta name="robots" content="noindex, follow" />
+  {{ end }}
 
   {{/* Netlify Identity integration. */}}
   {{ $use_cms := templates.Exists "decap_cms/single.decap_cms_config.yml" | default (site.Params.extensions.decap_cms.enable | default false) }}

@@ -1,4 +1,8 @@
 ---
+# Old URLs that should redirect here
+aliases:
+  - /resource/air-quality-sensor/
+  - /diy/air-quality-sensor/
 date: "2024-04-27T00:00:00Z"
 focal_point: Smart
 summary: A cheap, DIY air quality sensor with esphome and homeassistant
