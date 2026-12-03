@@ -1,4 +1,6 @@
 ---
+projects:
+  - zombie-forests
 title: Low-Elevation Conifers in California's Sierra Nevada Are out of Equilibrium
   with Climate
 authors:
