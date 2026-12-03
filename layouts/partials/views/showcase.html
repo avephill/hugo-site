@@ -2,7 +2,7 @@
 := true }} {{ if $item.Params.external_link | or $item.Content }} {{ $do_link =
 true }} {{ else }} {{ $do_link = false }} {{ end }} {{ $link :=
 $item.Params.external_link | default $item.RelPermalink }} {{ $target := .target
-}} {{/* Get summary. */}} {{ $summary := "" }} {{ if $item.Params.summary }} {{
+}} {{ if $item.Params.external_link }}{{ $target = "target=\"_blank\" rel=\"noopener\"" }}{{ end }} {{/* Get summary. */}} {{ $summary := "" }} {{ if $item.Params.summary }} {{
 $summary = $item.Params.summary | markdownify | emojify }} {{ else if
 $item.Params.abstract }} {{ $summary = $item.Params.abstract | markdownify |
 emojify }} {{ else if $item.Summary }} {{ $summary = $item.Summary }} {{ end }}

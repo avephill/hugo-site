@@ -11,3 +11,6 @@ go.sum
 .vscode/settings.json
 .DS_Store
 temp
+
+# Local secrets (API keys)
+.env

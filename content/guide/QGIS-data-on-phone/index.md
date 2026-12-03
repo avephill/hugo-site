@@ -1,4 +1,7 @@
 ---
+# Old URLs that should redirect here
+aliases:
+  - /resource/qgis-data-on-phone/
 date: "2024-04-27T00:00:00Z"
 focal_point: Smart
 title: Store custom maps on phone with QGIS and QField

@@ -1,9 +1,21 @@
 @import "fonts-local";
 
+// ---------------------------------------------------------------------------
+// Palette — change colours here. (data/themes/mistyforest.toml repeats the
+// main three for the theme's own components; keep the two in sync.)
+// ---------------------------------------------------------------------------
+:root {
+  --ink: #1c1c1c;          // body text and headings
+  --paper: #f4f2ed;        // page background
+  --accent: #2f5d3f;       // links, buttons, active states
+  --accent-dark: #22452e;  // link hover
+  --muted: #6b6b6b;        // secondary text
+}
+
 // Change icons in about
 .big-icon {
   font-size: 1.1rem;
-  color: #2f5d3f;
+  color: var(--accent);
   gap: 0.5rem;
   letter-spacing: 0.15rem;
 }
@@ -13,7 +25,7 @@
   font-size: 0.9rem;
   font-weight: 400;
   line-height: 1.65;
-  color: #1c1c1c;
+  color: var(--ink);
   // Body copy: avoid browser hyphenation quirks on narrow screens
   hyphens: none;
 }
@@ -76,13 +88,13 @@
 // Match html and page-body background to body so no strip shows below short pages
 html,
 .page-body {
-  background-color: #f4f2ed;
+  background-color: var(--paper);
 }
 
 // Publication list page gets the lighter even-section background
 body.pub-list,
 body.pub-list .page-body {
-  background-color: #f4f2ed;
+  background-color: var(--paper);
 }
 
 // Hide footer
@@ -96,7 +108,7 @@ body {
   font-weight: 400;
   font-size: 0.9rem;
   line-height: 1.65;
-  color: #1c1c1c;
+  color: var(--ink);
   letter-spacing: 0.01em;
 }
 
@@ -109,7 +121,7 @@ h6 {
   font-family: "Source Sans Pro", sans-serif;
   font-weight: 600;
   letter-spacing: normal;
-  color: #1c1c1c;
+  color: var(--ink);
 }
 
 #about {
@@ -121,14 +133,14 @@ h6 {
 .media.stream-item .article-title,
 .card-simple .article-title {
   font-size: 1rem;
-  color: #1c1c1c;
+  color: var(--ink);
 }
 
 // Cards
 .card {
   border: 1px solid rgba(0, 0, 0, 0.12);
   box-shadow: none;
-  transition: all 0.2s ease;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
   margin-bottom: 1rem;
   background-color: rgba(255, 255, 255, 0.25);
   border-radius: 4px;
@@ -136,12 +148,12 @@ h6 {
 
 .card:hover {
   box-shadow: 0 10px 30px rgba(42, 38, 34, 0.08);
-  border-color: rgba(47, 93, 63, 0.3);
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
   transform: translateY(-2px);
 }
 
 .card-title {
-  color: #1c1c1c;
+  color: var(--ink);
 }
 
 // Section headings — sticky, plain
@@ -152,7 +164,7 @@ h6 {
   top: 85px;
   font-size: 1.35rem;
   font-weight: 600;
-  color: #1c1c1c;
+  color: var(--ink);
 }
 
 // Narrow section heading column and add right breathing room to content
@@ -198,27 +210,27 @@ h6 {
   letter-spacing: 1px;
   text-transform: uppercase;
   font-size: 0.75rem;
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
   border: none;
   background: none;
 }
 
 .btn-primary {
-  color: #2f5d3f;
+  color: var(--accent);
   border-bottom: 1px solid transparent;
   box-shadow: none;
 
   &:hover,
   &:focus {
     background: none;
-    color: #1c1c1c;
-    border-bottom: 1px solid #2f5d3f;
+    color: var(--ink);
+    border-bottom: 1px solid var(--accent);
   }
 
   &.active {
     background: none;
-    color: #1c1c1c;
-    border-bottom: 1px solid #2f5d3f;
+    color: var(--ink);
+    border-bottom: 1px solid var(--accent);
   }
 }
 
@@ -258,7 +270,7 @@ ol {
 // Tagline above bio
 .about-tagline {
   font-size: 1.1rem;
-  color: #1c1c1c;
+  color: var(--ink);
   line-height: 1.4;
   margin-bottom: 1rem;
   font-weight: 400;
@@ -274,38 +286,38 @@ ol {
 .navbar-brand-title {
   font-weight: 600;
   font-size: 1rem;
-  color: #1c1c1c;
+  color: var(--ink);
 }
 
 .navbar-brand-subtitle {
   font-size: 0.65rem;
   font-weight: 400;
   letter-spacing: 0.04em;
-  color: #6b6b6b;
+  color: var(--muted);
   text-transform: none;
 }
 
 .home-section-odd {
-  background-color: #f4f2ed;
+  background-color: var(--paper);
 }
 
 .home-section-even {
-  background-color: #f4f2ed;
+  background-color: var(--paper);
 }
 
 // List pages
 body.pub-list {
-  background-color: #f4f2ed;
+  background-color: var(--paper);
 }
 
 // Links — ochre with forest hover
 a {
-  color: #2f5d3f;
+  color: var(--accent);
   text-decoration: none;
-  transition: all 0.15s ease;
+  transition: color 0.15s ease;
 
   &:hover {
-    color: #22452e;
+    color: var(--accent-dark);
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 2px;
@@ -314,7 +326,7 @@ a {
 
 // Elegant styling for showcase images
 .showcase-image {
-  transition: all 0.3s ease !important;
+  transition: transform 0.3s ease !important;
 
   &:hover {
     transform: translateY(-3px) !important;
@@ -360,7 +372,7 @@ a {
     opacity: 0.7 !important;
     border: none !important;
     background: none !important;
-    color: #2f5d3f !important;
+    color: var(--accent) !important;
     font-family: "Source Sans Pro", sans-serif !important;
 
     &:not(:last-child):after {
@@ -425,7 +437,7 @@ a {
   font-weight: 300 !important;
   border: none !important;
   background: none !important;
-  color: #2f5d3f !important;
+  color: var(--accent) !important;
   opacity: 0.7;
   font-family: "Source Sans Pro", sans-serif !important;
 
@@ -439,7 +451,7 @@ a {
     transform: none !important;
     text-decoration: underline !important;
     text-underline-offset: 2px !important;
-    color: #22452e !important;
+    color: var(--accent-dark) !important;
   }
 }
 
@@ -456,29 +468,29 @@ a {
 // Pill filter buttons (FEATURED / ALL toggles)
 .project-toolbar .btn-group .btn.btn-primary {
   background: transparent !important;
-  border: 1px solid rgba(47, 93, 63, 0.25) !important;
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent) !important;
   border-radius: 999px !important;
   box-shadow: none !important;
-  color: #1c1c1c !important;
+  color: var(--ink) !important;
   font-family: "Source Sans Pro", sans-serif !important;
   font-size: 0.72rem !important;
   font-weight: 400 !important;
   letter-spacing: 1.2px !important;
   padding: 0.25rem 0.9rem !important;
   text-transform: uppercase !important;
-  transition: all 0.15s ease !important;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease !important;
   margin-right: 0.4rem !important;
 
   &:hover {
-    color: #1c1c1c !important;
-    border-color: rgba(47, 93, 63, 0.5) !important;
+    color: var(--ink) !important;
+    border-color: color-mix(in srgb, var(--accent) 50%, transparent) !important;
     background: none !important;
   }
 
   &.active {
-    background: #2f5d3f !important;
-    border-color: #2f5d3f !important;
-    color: #f4f2ed !important;
+    background: var(--accent) !important;
+    border-color: var(--accent) !important;
+    color: var(--paper) !important;
   }
 }
 
@@ -509,21 +521,71 @@ a {
 // Contact section — inverted dark forest palette
 // ---------------------------------------------------------------------------
 .home-section#contact {
-  background-color: #2f5d3f !important;
-  color: #f4f2ed;
+  background-color: var(--accent) !important;
+  color: var(--paper);
 
   h1, h2, h3, p, a {
-    color: #f4f2ed;
+    color: var(--paper);
   }
 
   a:hover {
-    color: #f4f2ed;
+    color: var(--paper);
     text-decoration: underline;
   }
 
   .section-heading h1 {
-    color: #f4f2ed;
+    color: var(--paper);
   }
+}
+
+// ---------------------------------------------------------------------------
+// Keyboard focus — visible ring for keyboard users only (not on mouse click)
+// ---------------------------------------------------------------------------
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+a:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.card:focus-within {
+  box-shadow: 0 10px 30px rgba(42, 38, 34, 0.08);
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.home-section#contact a:focus-visible {
+  outline-color: var(--paper);
+}
+
+// Respect the OS "reduce motion" setting: keep colour changes, drop movement
+@media (prefers-reduced-motion: reduce) {
+  .card:hover,
+  .showcase-image:hover {
+    transform: none !important;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Fluid headings — shrink gradually on narrow screens instead of one jump at
+// the theme's 928px breakpoint. Desktop sizes are unchanged.
+// ---------------------------------------------------------------------------
+.article-container > h1,
+.universal-wrapper > h1,
+.article-style h1 {
+  font-size: clamp(1.75rem, calc(1.25rem + 2vw), 2.25rem);
+}
+
+.article-style h2 {
+  font-size: clamp(1.25rem, calc(1rem + 1.2vw), 1.5rem);
 }
 
 // ---------------------------------------------------------------------------
@@ -533,7 +595,7 @@ $code-block-bg: #eae8e2;
 $code-block-border: rgba(0, 0, 0, 0.1);
 $code-block-radius: 10px;
 $code-string: #7a5c48;
-$code-keyword: #1c1c1c;
+$code-keyword: var(--ink);
 $code-type: #4a5c68;
 $code-number: #4a6f66;
 $code-comment: #8a8580;
@@ -541,8 +603,8 @@ $code-comment: #8a8580;
 body:not(.dark) {
   // Inline code
   code:not(pre code) {
-    color: #2f5d3f;
-    background-color: rgba(47, 93, 63, 0.1);
+    color: var(--accent);
+    background-color: color-mix(in srgb, var(--accent) 10%, transparent);
     padding: 0.12em 0.35em;
     border-radius: 3px;
     font-size: 0.88em;
@@ -567,7 +629,7 @@ body:not(.dark) {
   pre.chroma,
   .chroma {
     background-color: $code-block-bg !important;
-    color: #1c1c1c;
+    color: var(--ink);
     border-radius: $code-block-radius;
     overflow-x: auto;
     overflow-y: hidden;
@@ -684,7 +746,7 @@ body:not(.dark) {
   }
 
   pre.chroma .hl {
-    background-color: rgba(47, 93, 63, 0.12);
+    background-color: color-mix(in srgb, var(--accent) 12%, transparent);
   }
 }
 

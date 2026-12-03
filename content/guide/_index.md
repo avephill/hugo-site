@@ -1,4 +1,9 @@
 ---
+# Old URLs that should redirect here
+aliases:
+  - /resource/
+  - /resources/
+  - /diy/
 # Leave the homepage title empty to use the site title
 title: ''
 date: 2022-10-24

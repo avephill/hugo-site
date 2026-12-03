@@ -39,7 +39,8 @@ permalinks:
   tags: "/tag/:slug/"
   categories: "/category/:slug/"
   publication_types: "/publication-type/:slug/"
-disableAliases: true
+# Generate HTML redirect pages for `aliases` (GitHub Pages ignores the theme's Netlify _redirects file)
+disableAliases: false
 outputs:
   home: [HTML, RSS, JSON, WebAppManifest, headers, redirects]
   section: [HTML, RSS]

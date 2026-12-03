@@ -1,4 +1,7 @@
 ---
+# Old URLs that should redirect here
+aliases:
+  - /resource/water-tank-sensor/
 date: "2026-04-22T00:00:00Z"
 focal_point: Smart
 summary: Monitor a well water storage tank in real time with a pressure sensor, ESP32, ESPHome, and Home Assistant
@@ -40,7 +43,7 @@ Total parts cost was around \$100.
   <thead><tr><th>Item</th><th></th><th>Notes</th></tr></thead>
   <tbody>
     <tr>
-      <td><a href="https://www.dfrobot.com/product-1863.html">DFRobot KIT0139</a><br><small>(GL-136 sensor + SEN0262 converter)</small></td>
+      <td><a href="https://www.dfrobot.com/product-1863.html" target="_blank" rel="noopener">DFRobot KIT0139</a><br><small>(GL-136 sensor + SEN0262 converter)</small></td>
       <td><a data-fancybox="gallery" href="./images/IMG_9224.jpeg"><img src="./images/IMG_9224.jpeg" alt="GL-136 pressure sensor" width="110"></a></td>
       <td>Submersible, 0–5m range, 4–20mA, 316L stainless steel, 5m cable</td>
     </tr>
@@ -50,24 +53,24 @@ Total parts cost was around \$100.
       <td>Included in KIT0139. Converts the 4–20mA loop to a 0–3.3V analog signal.</td>
     </tr>
     <tr>
-      <td><a href="https://www.amazon.com/dp/B07WCG1PLV">ESP32 DevKit V1 (38-pin DOIT style)</a></td>
+      <td><a href="https://www.amazon.com/dp/B07WCG1PLV" target="_blank" rel="noopener">ESP32 DevKit V1 (38-pin DOIT style)</a></td>
       <td><a data-fancybox="gallery" href="./images/IMG_9220.jpeg"><img src="./images/IMG_9220.jpeg" alt="ESP32 DevKit board" width="110"></a></td>
       <td>Any ESP32 dev board works.</td>
     </tr>
     <tr>
-      <td><a href="https://www.amazon.com/dp/B0DBVYP91F">LM2596 buck converter</a></td>
+      <td><a href="https://www.amazon.com/dp/B0DBVYP91F" target="_blank" rel="noopener">LM2596 buck converter</a></td>
       <td><a data-fancybox="gallery" href="./images/IMG_9221.jpeg"><img src="./images/IMG_9221.jpeg" alt="LM2596 buck converter" width="110"></a></td>
       <td>Steps 12V down to 5V. Set the output with a multimeter before wiring it to the ESP32.</td>
     </tr>
     <tr>
-      <td><a href="https://www.amazon.com/dp/B0852HX9HV">12V 2A wall adapter</a></td>
+      <td><a href="https://www.amazon.com/dp/B0852HX9HV" target="_blank" rel="noopener">12V 2A wall adapter</a></td>
       <td></td>
       <td>One power source for the whole system.</td>
     </tr>
     <tr>
       <td>a small server (raspberry pi) running homeassistant</td>
       <td></td>
-      <td>Hosts ESPHome and Home Assistant. See this <a href="https://www.home-assistant.io/installation/raspberrypi/">example</a> tutorial.</td>
+      <td>Hosts ESPHome and Home Assistant. See this <a href="https://www.home-assistant.io/installation/raspberrypi/" target="_blank" rel="noopener">example</a> tutorial.</td>
     </tr>
     <tr>
       <td>Jumper wires (female-to-male)</td>
