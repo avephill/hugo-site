@@ -1,4 +1,7 @@
 ---
+photo_alt: Conifers silhouetted in smoke, framed by out-of-focus pine branches
+# Display height (px) of logo.svg/png on media cards, tuned so logos look similar in size
+logo_height: 22
 title: Climate is changing too quickly for the Sierra Nevada’s ‘zombie forests.’
 authors:
 - Joe Hernandez

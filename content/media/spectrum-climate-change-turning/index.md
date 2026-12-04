@@ -1,4 +1,8 @@
 ---
+photo_credit: Spectrum News / Jeremy Lindenfeld
+photo_alt: Avery Hill, seen from behind, watches smoke rise through a conifer forest
+# Display height (px) of logo.svg/png on media cards, tuned so logos look similar in size
+logo_height: 30
 title: Climate change is turning California forests into 'zombies.'
 authors:
 - Jeremy Lindenfeld

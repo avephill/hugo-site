@@ -1,5 +1,5 @@
 ---
-title: All Media
+title: Media
 cms_exclude: true
 
 
