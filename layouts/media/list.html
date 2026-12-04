@@ -1,0 +1,48 @@
+{{- define "main" -}}
+{{/* Media (press coverage) index.
+     Masonry: featured items first (newest first), then the rest by date. Each card goes into
+     whichever of the three columns is currently shortest, using a rough height estimate
+     (photo, featured size, title length in lines), so the columns end close together.
+     Each card also carries its overall position as a CSS `order`, so on narrow screens the
+     columns dissolve into one list in order. */}}
+{{ partial "page_header.html" . }}
+
+{{ $featured := where .Pages "Params.featured" true }}
+{{ $rest := .Pages | complement $featured }}
+{{ $items := slice }}
+{{ range $featured.ByDate.Reverse }}{{ $items = $items | append . }}{{ end }}
+{{ range $rest.ByDate.Reverse }}{{ $items = $items | append . }}{{ end }}
+{{ $ncol := 3 }}
+
+{{/* Estimated card heights in px at desktop width; only their relative sizes matter */}}
+{{ $heights := slice }}{{ range seq $ncol }}{{ $heights = $heights | append 0 }}{{ end }}
+{{ $colOf := dict }}
+{{ range $i, $item := $items }}
+  {{ $big := $item.Params.featured | default false }}
+  {{ $perLine := cond $big 22 27 }}
+  {{ $est := add (cond $big 170 120) (mul (cond $big 33 28) (math.Ceil (div (float (len $item.Title)) $perLine))) }}
+  {{ with $item.Resources.GetMatch "photo.*" }}{{ $est = add $est 165 }}{{ end }}
+  {{ $min := 0 }}
+  {{ range $c, $h := $heights }}{{ if lt $h (index $heights $min) }}{{ $min = $c }}{{ end }}{{ end }}
+  {{ $next := slice }}
+  {{ range $c, $h := $heights }}{{ $next = $next | append (cond (eq $c $min) (add $h $est) $h) }}{{ end }}
+  {{ $heights = $next }}
+  {{ $colOf = merge $colOf (dict (string $i) $min) }}
+{{ end }}
+
+<div class="universal-wrapper">
+  {{ with .Content }}<div class="article-style">{{ . }}</div>{{ end }}
+
+  <div class="media-masonry">
+    {{ range $c := seq 0 (sub $ncol 1) }}
+      <div class="media-masonry-col">
+        {{ range $i, $item := $items }}
+          {{ if eq (index $colOf (string $i)) $c }}
+            {{ partial "views/media-card.html" (dict "item" $item "order" $i "emphasize" true) }}
+          {{ end }}
+        {{ end }}
+      </div>
+    {{ end }}
+  </div>
+</div>
+{{- end -}}

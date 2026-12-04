@@ -118,7 +118,7 @@ sections:
     id: media
     design:
       columns: "2"
-      view: custom-media
+      view: media-card
     content:
       title: Select Media
       filters:

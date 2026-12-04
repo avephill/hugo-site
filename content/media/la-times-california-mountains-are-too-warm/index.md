@@ -1,4 +1,7 @@
 ---
+# Lead photo shown on the featured card (photo.jpg in this folder)
+photo_credit: Luis Sinco / Los Angeles Times
+photo_alt: Several trees with no needles pictured from below, silhouetted against a darkening sky as the sun sets behind them
 title: California’s mountains are too warm for some trees to survive. Inside these ‘zombie forests.’
 authors:
 - Alex Wigglesworth

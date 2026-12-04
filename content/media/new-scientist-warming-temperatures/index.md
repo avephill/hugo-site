@@ -1,4 +1,6 @@
 ---
+# Display height (px) of logo.svg/png on media cards, tuned so logos look similar in size
+logo_height: 20
 title: Warming temperatures are creating ‘zombie forests’ in California.
 authors:
 - Lois Parshley

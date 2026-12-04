@@ -1,4 +1,6 @@
 ---
+# Display height (px) of logo.svg/png on media cards, tuned so logos look similar in size
+logo_height: 22
 title: Stanford-led study reveals a fifth of California’s Sierra Nevada conifer forests are stranded in habitats that have grown too warm for them.
 authors:
 - Rob Jordan

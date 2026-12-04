@@ -1,4 +1,6 @@
 ---
+# Display height (px) of logo.svg/png on media cards, tuned so logos look similar in size
+logo_height: 22
 title: The Forests of the Sierra Nevada Are Full of Zombies.
 authors:
 - Grace van Deelen

@@ -1,4 +1,6 @@
 ---
+# Display height (px) of logo.svg/png on media cards, tuned so logos look similar in size
+logo_height: 34
 title: Global Study Finds Adaptation Progress Local Not Societal.
 authors:
 - Sierra Garcia

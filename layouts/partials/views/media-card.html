@@ -1,0 +1,35 @@
+{{/* One press item as a card. The whole card links to the article.
+     Shows the outlet's logo (logo.svg or logo.png in the item's folder) when there is one,
+     otherwise the outlet name as text. Featured items get a larger treatment. */}}
+{{ $item := .item }}
+{{ $url := $item.Params.external_url | default $item.RelPermalink }}
+{{ $external := ne $url $item.RelPermalink }}
+{{ $outlet := $item.Params.publisher | default "" }}
+{{/* The larger "featured" treatment is only used where the caller asks for it (the /media/ page). */}}
+{{ $featured := and (.emphasize | default false) ($item.Params.featured | default false) }}
+{{ $logoH := float ($item.Params.logo_height | default 26) }}
+{{ if $featured }}{{ $logoH = mul $logoH 1.35 }}{{ end }}
+{{/* Lead photo (photo.jpg in the item's folder), also /media/ page only. Shown like a link
+     preview, without a visible credit; `photo_credit` in front matter keeps the record. */}}
+{{ $photo := cond (.emphasize | default false) ($item.Resources.GetMatch "photo.*") nil }}
+<a class="media-card{{ if $featured }} media-card--featured{{ end }}{{ if $photo }} media-card--photo{{ end }}" href="{{ $url | safeURL }}"{{ if $external }} target="_blank" rel="noopener"{{ end }}{{ with .order }} style="order: {{ . }}"{{ end }}>
+  {{ with $photo }}
+    {{ $p := .Resize "720x webp q80" }}
+    <figure class="media-card-photo">
+      <img src="{{ $p.RelPermalink }}" width="{{ $p.Width }}" height="{{ $p.Height }}" alt="{{ $item.Params.photo_alt | default "" }}" loading="lazy">
+    </figure>
+  {{ end }}
+  <div class="media-card-meta">
+    {{ with $item.Resources.GetMatch "logo.*" }}
+      {{ $img := . }}
+      {{ if ne .MediaType.SubType "svg" }}{{ $img = .Resize "x112 webp" }}{{ end }}
+      <img class="media-card-logo" src="{{ $img.RelPermalink }}" alt="{{ $outlet }}" loading="lazy" style="height: {{ math.Round $logoH }}px">
+    {{ else }}
+      <span class="media-card-outlet">{{ $outlet }}</span>
+    {{ end }}
+  </div>
+  <div class="media-card-title">{{ strings.TrimSuffix "." $item.Title }}</div>
+  <div class="media-card-byline">
+    {{ with $item.Params.authors }}{{ delimit . ", " " and " }} &middot; {{ end }}<span class="text-nowrap">{{ $item.Date.Format "Jan 2006" }}</span>
+  </div>
+</a>
