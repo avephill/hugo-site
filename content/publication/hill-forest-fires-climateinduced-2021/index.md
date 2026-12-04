@@ -1,4 +1,6 @@
 ---
+projects:
+  - zombie-forests
 title: Forest Fires and Climate-Induced Tree Range Shifts in the Western US
 authors:
 - Avery P. Hill
