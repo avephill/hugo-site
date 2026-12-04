@@ -21,9 +21,7 @@ image:
   focal_point: Smart
 
 links:
-  - icon: map
-    icon_pack: fas
-    name: Explore the map
+  - name: Explore the map
     url: https://calacademy-community-science.shinyapps.io/Zombie-Forests/
 url_code: "https://github.com/avephill/sierra-nevada-VCM"
 url_pdf: ""
@@ -60,12 +58,10 @@ Our continued work now builds on these maps, and uses them as case studies to:
 2. Identify high-resolution indicator species of zombie forests through iNaturalist and [community science campaigns](/project/community-science/), including bio-blitzes in Empire Mine State Historic Park near Grass Valley, CA
 3. Develop effective and [ethical](/project/native-ethics/) management options for the expected transition of zombie forests to chaparral or mixed hardwood forests.
 
-## In the news
-
-- [Mapping California's 'Zombie' Forests](https://www.nytimes.com/interactive/2023/03/06/climate/california-zombie-forests.html). _The New York Times_, 2023.
-- [California's mountains are too warm for some trees to survive. Inside these 'zombie forests.'](https://www.latimes.com/environment/story/2023-11-02/california-sierra-nevada-zombie-forest) _Los Angeles Times_, 2023.
-- [Climate is changing too quickly for the Sierra Nevada's 'zombie forests.'](https://www.npr.org/2023/03/13/1162042220/climate-change-sierra-nevada-zombie-forests) _NPR_, 2023.
-- [The Forests of the Sierra Nevada Are Full of Zombies](https://www.sierraclub.org/sierra/forests-sierra-nevada-zombies-climate-change). _Sierra Magazine_, 2023.
-- [Warming temperatures are creating 'zombie forests' in California](https://www.newscientist.com/article/2362602-warming-temperatures-are-creating-zombie-forests-in-california). _New Scientist_, 2023.
-
-More coverage is on the [media page](/media/).
+<p class="project-press">This work has been covered by
+<a href="https://www.nytimes.com/interactive/2023/03/06/climate/california-zombie-forests.html" target="_blank" rel="noopener"><em>The New York Times</em></a>,
+<a href="https://www.latimes.com/environment/story/2023-11-02/california-sierra-nevada-zombie-forest" target="_blank" rel="noopener"><em>Los Angeles Times</em></a>,
+<a href="https://www.npr.org/2023/03/13/1162042220/climate-change-sierra-nevada-zombie-forests" target="_blank" rel="noopener">NPR</a>,
+<a href="https://www.sierraclub.org/sierra/forests-sierra-nevada-zombies-climate-change" target="_blank" rel="noopener"><em>Sierra Magazine</em></a>, and
+<a href="https://www.newscientist.com/article/2362602-warming-temperatures-are-creating-zombie-forests-in-california" target="_blank" rel="noopener"><em>New Scientist</em></a>, among others.
+More coverage is on the <a href="/media/">media page</a>.</p>

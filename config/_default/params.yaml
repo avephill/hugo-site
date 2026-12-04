@@ -62,6 +62,10 @@ locale:
   time_format: '3:04 PM'
   address_format: en-us
 
+# Project pages: list linked publications as compact citations (same style as the homepage)
+projects:
+  publication_view: citation
+
 # Site features
 
 features:
