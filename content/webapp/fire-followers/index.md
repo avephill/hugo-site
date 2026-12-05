@@ -16,7 +16,7 @@ custom_order: 1
 external_link: "https://fire-followers.cnps.org/"
 
 image:
-  caption: "Fire-affected forest landscape"
+  caption: ""
   focal_point: Smart
   preview_only: false
 

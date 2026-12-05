@@ -682,6 +682,17 @@ h1 ~ .btn-links {
   opacity: 1;
 }
 
+// Outlets without a logo show their name as text; grey it to match the grey logos
+.media-masonry .media-card:not(.media-card--featured) .media-card-outlet {
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.media-masonry .media-card:not(.media-card--featured):hover .media-card-outlet,
+.media-masonry .media-card:not(.media-card--featured):focus-visible .media-card-outlet {
+  color: var(--accent);
+}
+
 // Lead photo (photo.jpg in the item folder), full-bleed above the logo; margins cancel the card padding
 .media-card--photo {
   overflow: hidden;
@@ -1050,5 +1061,213 @@ body.dark {
   pre.chroma .cm,
   pre.chroma .c1 {
     color: #8d91a5;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Publications page (view: compact list with Isotope filtering)
+// ---------------------------------------------------------------------------
+
+// Your own name stands out in author lists (see layouts/partials/page_metadata_authors.html)
+.author-highlighted {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+body.pub-list .view-compact {
+  padding: 1.1rem 0 1.15rem;
+  margin: 0;
+  border-bottom: 1px solid var(--card-border);
+
+  .article-title {
+    line-height: 1.3;
+    margin-bottom: 0.35rem !important;
+  }
+
+  // Same length for every summary, whether it's a short blurb or a full abstract
+  .article-style {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.55;
+    color: color-mix(in srgb, var(--ink) 85%, transparent);
+  }
+
+  .article-metadata {
+    margin-top: 0.4rem !important;
+    line-height: 1.35 !important;
+  }
+
+  .btn-links {
+    margin-top: 0.3rem !important;
+  }
+}
+
+// Phones: drop the thumbnails, which otherwise squeeze the text into a narrow strip
+@media (max-width: 575.98px) {
+  body.pub-list .view-compact .ml-3 {
+    display: none;
+  }
+
+  body.pub-list .view-compact .article-metadata {
+    font-size: 0.72rem;
+  }
+}
+
+// Publication pages: the Type / Publication rows sat inside spacer columns, indenting them
+// ~60px from the rest of the page. Remove the spacers so they align with the abstract.
+.row:has(> .col-md-10 .pub-row-heading) {
+  > .col-md-1 {
+    display: none;
+  }
+
+  > .col-md-10 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+.pub-row-heading {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+// ---------------------------------------------------------------------------
+// Web apps index (layouts/webapp/list.html): two-column grid of white cards
+// ---------------------------------------------------------------------------
+.webapp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.webapp-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  background-color: var(--card);
+  box-shadow: var(--card-shadow);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-2px);
+  }
+}
+
+.webapp-card-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 800 / 490;
+  object-fit: cover;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.webapp-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1rem 1.15rem 1.05rem;
+}
+
+.webapp-card-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  line-height: 1.3;
+
+  a {
+    color: var(--ink);
+  }
+
+  a:hover {
+    color: var(--accent-dark);
+    text-decoration: none;
+  }
+}
+
+.webapp-card-summary {
+  margin: 0 0 0.6rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--ink) 85%, transparent);
+}
+
+// Links sit at the bottom so they line up across a row
+.webapp-card-body .btn-links {
+  margin-top: auto !important;
+}
+
+// ---------------------------------------------------------------------------
+// Guides page (a landing page with one portfolio block): match the other list pages,
+// i.e. same content width as .universal-wrapper and a left-aligned page-size title
+// ---------------------------------------------------------------------------
+#guide.wg-portfolio {
+  padding-top: 1.5rem;
+
+  > .container {
+    max-width: 988px; // + 15px gutters = the 958px content column of the other pages
+  }
+
+  .section-heading {
+    text-align: left !important;
+    margin-bottom: 1rem !important;
+
+    h1 {
+      font-size: 2.5rem;
+    }
+  }
+
+  .project-filters .btn-toolbar {
+    justify-content: flex-start !important;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Projects index (layouts/project/list.html): same rhythm as the publications list,
+// with every thumbnail the same 3:2 size
+// ---------------------------------------------------------------------------
+.project-list .media.stream-item.view-compact {
+  align-items: flex-start;
+  padding: 1.25rem 0;
+  margin: 0;
+  border-bottom: 1px solid var(--card-border);
+
+  .article-title {
+    line-height: 1.3;
+    margin-bottom: 0.35rem !important;
+  }
+
+  .article-style {
+    line-height: 1.55;
+    color: color-mix(in srgb, var(--ink) 85%, transparent);
+  }
+
+  .btn-links {
+    margin-top: 0.3rem !important;
+  }
+
+  .ml-3 img {
+    display: block;
+    width: 150px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 3px;
+    border: 1px solid var(--card-border);
+  }
+
+  @media (max-width: 575.98px) {
+    .ml-3 img {
+      width: 96px;
+      height: 64px;
+    }
   }
 }

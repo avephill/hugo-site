@@ -15,7 +15,7 @@ custom_order: 4
 external_link: "https://calacademy-community-science.shinyapps.io/sf-neighborhood-species-game/"
 
 image:
-  caption: "Game screenshot"
+  caption: ""
   focal_point: Smart
   preview_only: false
 

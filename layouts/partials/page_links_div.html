@@ -1,0 +1,16 @@
+{{/* Div wrapper around page links. Override of the theme partial:
+     - the external_link button gets the same pill style as the other header links
+     - it is skipped when a `links` entry already points to the same URL (e.g. "Launch App") */}}
+
+{{ $has_attachments := partial "functions/has_attachments" . }}
+{{ $ext := .Params.external_link | default "" }}
+{{ $dup := false }}
+{{ range .Params.links }}{{ if eq (.url | default "") $ext }}{{ $dup = true }}{{ end }}{{ end }}
+{{ if $has_attachments | or $ext }}
+<div class="btn-links mb-3">
+  {{ if and $ext (not $dup) }}
+  <a class="btn btn-outline-primary btn-page-header" href="{{ $ext }}" target="_blank" rel="noopener">{{ i18n "open_project_site" }}</a>
+  {{ end }}
+  {{ partial "page_links" (dict "page" . "is_list" 0) }}
+</div>
+{{ end }}

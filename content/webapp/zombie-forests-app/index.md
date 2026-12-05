@@ -17,7 +17,7 @@ custom_order: 3
 external_link: "https://calacademy-community-science.shinyapps.io/Zombie-Forests/"
 
 image:
-  caption: "Sierra Nevada conifer forest"
+  caption: ""
   focal_point: Smart
   preview_only: false
 

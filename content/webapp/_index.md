@@ -1,6 +1,10 @@
 ---
 title: Web Applications
 
+# The apps' dates are placeholders, so hide them on their pages
+cascade:
+  show_date: false
+
 # Listing view
 view: card
 

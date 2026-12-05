@@ -25,7 +25,7 @@ url_code: https://github.com/avephill/sierra-nevada-VCM
 tags:
  - Vegetation-Climate Mismatch
 abstract: "Since the 1930s, California's Sierra Nevada has warmed
-  by an average of 1.2$∘$C. Warming directly primes forests for easier wildfire ignition,
+  by an average of 1.2 °C. Warming directly primes forests for easier wildfire ignition,
   but the change in climate also affects vegetation species composition. Different
   types of vegetation support unique fire regimes with distinct probabilities of catastrophic
   wildfire, and anticipating vegetation transitions is an important but undervalued
@@ -37,7 +37,7 @@ abstract: "Since the 1930s, California's Sierra Nevada has warmed
   the 1930s Wieslander Survey provide a foundation for characterizing the historical
   relationship between Sierra Nevada vegetation and climate before the onset of recent,
   rapid climate change. Based on comparing the historical climatic niche to the modern
-  distribution of conifers and climate, $∼$19.5% of modern Sierra Nevada coniferous
+  distribution of conifers and climate, ∼19.5% of modern Sierra Nevada coniferous
   forests are experiencing VCM, 95% of which is below an elevation of 2356 m. We found
   that these VCM estimates carry empirical consequences: likelihood of type-conversion
   increased by 9.2% for every 10% decrease in habitat suitability. Maps of Sierra
