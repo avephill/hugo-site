@@ -2,6 +2,11 @@
 title: Recent & Upcoming Talks
 cms_exclude: true
 
+# Hidden until there are talks to list (no page, not in sitemap)
+build:
+  render: never
+  list: never
+
 # View.
 #   1 = List
 #   2 = Compact

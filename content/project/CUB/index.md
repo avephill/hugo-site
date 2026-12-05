@@ -43,4 +43,4 @@ I made a [SDM explorer tool](https://calacademy-community-science.shinyapps.io/C
 
 {{< figure src="CSci-Poster-2023.png" alt="Poster showing iNaturalist-informed species distribution models across the San Francisco Bay Area, with maps of estimated species counts, model accuracy metrics, and environmental variable importance rankings." caption="Poster presented at the 2023 C*Sci Conference in Tempe, AZ." max_width="min(100%, 1200px)" >}}
 
-In follow-up work with collaborators at UC Berkeley, UC Santa Cruz, and the Natural History Museum of Los Angeles County, we ran habitat connectivity analyses on these data for Oakland, San Francisco, and San Jose (Estien et al., under review at *Conservation Science and Practice*).
+In follow-up work with collaborators at UC Berkeley, UC Santa Cruz, and the Natural History Museum of Los Angeles County, we ran habitat connectivity analyses on these data for Oakland, San Francisco, and San Jose ([Estien et al. 2026, *Conservation Science and Practice*](https://doi.org/10.1111/csp2.70373)).

@@ -17,7 +17,7 @@ custom_order: 2
 external_link: "https://calacademy-community-science.shinyapps.io/sf-inat-coverage/"
 
 image:
-  caption: "San Francisco biodiversity habitat"
+  caption: ""
   focal_point: Smart
   preview_only: false
 

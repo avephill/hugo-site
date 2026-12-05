@@ -1,0 +1,34 @@
+{{- define "main" -}}
+{{/* Web apps index: a two-column grid of white cards (one column on phones).
+     Each card links to the app itself (external_link), like the theme's card view did,
+     but without the placeholder dates. */}}
+{{ partial "page_header.html" . }}
+
+<div class="universal-wrapper">
+  {{ with .Content }}<div class="article-style">{{ . }}</div>{{ end }}
+
+  <div class="webapp-grid">
+    {{ range .Pages }}
+      {{ $link := .Params.external_link | default .RelPermalink }}
+      {{ $external := ne $link .RelPermalink }}
+      <article class="webapp-card">
+        {{ with partial "blox-core/functions/get_featured_image.html" . }}
+          {{ $img := .Fill "800x490 Center webp q80" }}
+          <a class="webapp-card-img" href="{{ $link }}"{{ if $external }} target="_blank" rel="noopener"{{ end }} tabindex="-1" aria-hidden="true">
+            <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="" loading="lazy">
+          </a>
+        {{ end }}
+        <div class="webapp-card-body">
+          <h2 class="webapp-card-title">
+            <a href="{{ $link }}"{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .Title }}</a>
+          </h2>
+          {{ with .Params.summary }}<p class="webapp-card-summary">{{ . | markdownify }}</p>{{ end }}
+          {{ if partial "functions/has_attachments" . }}
+            <div class="btn-links">{{ partial "page_links" (dict "page" . "is_list" 1) }}</div>
+          {{ end }}
+        </div>
+      </article>
+    {{ end }}
+  </div>
+</div>
+{{- end -}}
